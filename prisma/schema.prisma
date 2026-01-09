@@ -1,0 +1,966 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model School {
+  id           String     @id @default(uuid())
+  name         String
+  code         String     @unique
+  type         SchoolType
+  province     String?
+  municipality String?
+  district     String?
+  address      String?
+  phone        String?
+  email        String?
+
+  // Soft delete
+  isDeleted Boolean   @default(false)
+  deletedAt DateTime?
+  deletedBy String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  users                Profile[]
+  cases                Case[]
+  libraryItems         LibraryItem[]
+  protectionPlans      ProtectionPlan[]
+  alternateRoleRecords AlternateRoleActivation[]
+  convivenciaPlans     ConvivenciaPlan[]
+
+  @@index([code])
+  @@index([type])
+  @@index([isDeleted])
+}
+
+model Profile {
+  id                  String  @id @default(uuid())
+  authUserId          String  @unique // Supabase auth.users.id
+  email               String  @unique
+  name                String
+  phone               String?
+  department          String?
+  pfpUrl              String?
+  biography           String? @db.Text
+  role                Role    @default(USER)
+  forcePasswordChange Boolean @default(false)
+  canFollowUpCases    Boolean @default(false) // Can add annexes to any case in their school
+
+  // School relation
+  schoolId String?
+  school   School? @relation(fields: [schoolId], references: [id], onDelete: SetNull)
+
+  // Soft delete
+  isDeleted Boolean   @default(false)
+  deletedAt DateTime?
+  deletedBy String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  casesCreated            Case[]                    @relation("CaseCreator")
+  auditLogs               AuditLog[]
+  libraryItemsCreated     LibraryItem[]             @relation("LibraryItemCreator")
+  libraryItemsApproved    LibraryItem[]             @relation("LibraryItemApprover")
+  referralsCreated        Referral[]                @relation("ReferralCreator")
+  counterReferralsCreated CounterReferral[]         @relation("CounterReferralCreator")
+  alertsAssigned          Alert[]                   @relation("AlertAssignee")
+  protectionPlansCreated  ProtectionPlan[]          @relation("ProtectionPlanCreator")
+  alternateRoleActivated  AlternateRoleActivation[] @relation("AlternateRoleUser")
+  caseAnnexesCreated      CaseAnnex[]               @relation("AnnexCreator")
+  convivenciaPlansCreated ConvivenciaPlan[]         @relation("ConvivenciaPlanCreator")
+
+  @@index([email])
+  @@index([role])
+  @@index([schoolId])
+  @@index([isDeleted])
+}
+
+model Case {
+  id         String @id @default(uuid())
+  caseNumber String @unique // Auto-generated case number
+
+  // Incident details (optional for DRAFT status)
+  incidentDate         DateTime? // Optional for drafts
+  incidentTime         String? // Time as string (HH:MM format) - optional for drafts
+  violenceType         ViolenceType? // Primary violence type (optional for drafts)
+  violenceTypes        Json? // Array of ViolenceType values for multiple selections
+  intrafamilyRiskLevel String? // Nivel de riesgo para violencia intrafamiliar: "LOW", "MEDIUM", "HIGH"
+  description          String?      @db.Text // Optional for drafts
+  location             String? // Where it happened (optional for drafts)
+  customLocation       String? // If location is "OTHER"
+
+  // Victim information - Anonymized structure
+  victimName         String? // Optional - only for internal use by directors
+  victimRude         String? // RUDE identification
+  victimInternalCode String? // Internal code
+  victimLevel        String? // Educational level
+  victimSection      String? // Section
+  victimAge          Int?
+  victimGrade        String?
+  victimGender       Gender? // Gender of the victim
+
+  // Aggressor information - JSON array of objects
+  aggressors Json? // Array of aggressor details
+
+  // Witnesses and evidence
+  witnesses     String? @db.Text
+  evidenceFiles Json? // Array of file URLs and metadata (deprecated - use Evidence model)
+
+  // Drugs-specific fields (when violenceType = DRUGS)
+  drugClassification            DrugClassification? // Lícita o Ilícita
+  drugType                      DrugType? // Tipo específico de droga
+  drugsSituation                DrugsSituation? // Situación según guías del protocolo
+  substanceCustodyDetails       String?             @db.Text // Detalles de custodia de sustancia
+  isLicitDrugDestroyed          Boolean             @default(false) // Si droga lícita fue destruida
+  licitDrugDestructionDate      DateTime? // Fecha de destrucción
+  licitDrugDestructionWitnesses Json? // Testigos de la destrucción (miembros Comisión Convivencia)
+  requiresMedicalAttention      Boolean             @default(false) // Si requiere atención médica inmediata
+  felcnArrivalTime              DateTime? // Hora de llegada de FELCN (para casos ilícitos)
+  felcnNoShow                   Boolean             @default(false) // Si FELCN no se presentó
+
+  // Detection method (how the case was identified)
+  detectionMethod DetectionMethod? // Método de detección del caso
+
+  // Status and tracking
+  status    CaseStatus    @default(OPEN)
+  priority  CasePriority  @default(MEDIUM)
+  severity  CaseSeverity? // Gravedad: leve/medio/grave
+  riskLevel RiskLevel? // Nivel de riesgo
+
+  // SLA and referrals
+  requiresReferral  Boolean   @default(false) // If case needs to be referred to external institution
+  referralDeadline  DateTime? // Deadline for referral (≤24h for severe cases)
+  referredAt        DateTime? // When case was actually referred
+  slaViolated       Boolean   @default(false) // If SLA was not met
+  slaViolatedReason String? // Reason for SLA violation
+
+  // AI Analysis & Protocol Route (single JSON field for all AI-related data)
+  // Stores: suggestedSeverity, suggestedPriority, suggestedRiskLevel, confidence, reasoning,
+  //         protocolRoute (RUTA_1, RUTA_2, RUTA_3), routeSteps, currentStep,
+  //         preventiveActions, legalAdvice, warnings, recommendedReferrals,
+  //         severityOverridden, overrideReason, etc.
+  aiAnalysisData Json?
+
+  // Alternate Role (when director is aggressor)
+  isDirectorAggressor      Boolean   @default(false) // Flag if director is the aggressor
+  alternateRoleActivated   Boolean   @default(false) // If alternate role was activated
+  alternateRoleUserId      String? // User who took over (Psicólogo/CAP)
+  alternateRoleActivatedAt DateTime? // When alternate role was activated
+
+  // Family Notifications - Hybrid approach (flags + detailed history)
+  familyNotified           Boolean   @default(false) // At least one successful notification
+  lastFamilyNotificationAt DateTime? // Last notification timestamp (for alerts)
+  familyAttended           Boolean   @default(false) // Family attended at least once
+  familyAgreementSigned    Boolean   @default(false) // Agreement signed
+  familyNotifications      Json? // Detailed history of all notification attempts
+
+  // Relations
+  schoolId String
+  school   School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+
+  createdBy String
+  creator   Profile @relation("CaseCreator", fields: [createdBy], references: [id])
+
+  // New relations
+  referrals         Referral[]
+  counterReferrals  CounterReferral[]
+  alerts            Alert[]
+  protectionPlan    ProtectionPlan?
+  evidences         Evidence[]
+  alternateRoleLog  AlternateRoleActivation?
+  caseStatusHistory CaseStatusHistory[]
+  annexes           CaseAnnex[]
+
+  // Soft delete
+  isDeleted        Boolean   @default(false)
+  deletedAt        DateTime?
+  deletedBy        String?
+  deletionReason   String? // Required for logical deletion
+  deletionApproval String? // DDE approval ID
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([schoolId])
+  @@index([status])
+  @@index([violenceType])
+  @@index([incidentDate])
+  @@index([createdBy])
+  @@index([isDeleted])
+  @@index([victimRude])
+  @@index([requiresReferral])
+  @@index([referralDeadline])
+  @@index([slaViolated])
+  @@index([isDirectorAggressor])
+  @@index([alternateRoleActivated])
+  @@index([drugClassification])
+  @@index([drugsSituation])
+  @@index([felcnNoShow])
+  @@index([familyNotified])
+  @@index([lastFamilyNotificationAt])
+  @@index([familyAttended])
+}
+
+model AuditLog {
+  id          String  @id @default(uuid())
+  action      String // e.g., "USER_CREATED", "CASE_UPDATED", etc.
+  entityType  String // "User", "School", "Case", etc.
+  entityId    String // ID of the affected entity
+  description String? // Human-readable description
+  changes     Json? // Before/after data for updates
+  metadata    Json? // Additional context
+  ipAddress   String?
+  userAgent   String?
+
+  // User who performed the action
+  userId String
+  user   Profile @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([action])
+  @@index([entityType])
+  @@index([entityId])
+  @@index([createdAt])
+}
+
+model LibraryItem {
+  id          String            @id @default(uuid())
+  title       String
+  description String?           @db.Text
+  fileName    String
+  fileUrl     String
+  fileSize    BigInt
+  mimeType    String
+  visibility  LibraryVisibility @default(PRIVATE)
+
+  // Approval workflow (only for director-uploaded public items)
+  isApproved Boolean   @default(false)
+  approvedAt DateTime?
+  approvedBy String?
+  approver   Profile?  @relation("LibraryItemApprover", fields: [approvedBy], references: [id], onDelete: SetNull)
+
+  // Relations
+  createdBy String
+  creator   Profile @relation("LibraryItemCreator", fields: [createdBy], references: [id], onDelete: Cascade)
+
+  schoolId String?
+  school   School? @relation(fields: [schoolId], references: [id], onDelete: SetNull)
+
+  // Soft delete
+  isDeleted Boolean   @default(false)
+  deletedAt DateTime?
+  deletedBy String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([createdBy])
+  @@index([schoolId])
+  @@index([visibility])
+  @@index([isApproved])
+  @@index([isDeleted])
+}
+
+// ============================================
+// SPRINT 1: Referrals, Alerts, Protection Plans
+// ============================================
+
+model Referral {
+  id String @id @default(uuid())
+
+  // Case reference
+  caseId String
+  case   Case   @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  // Referral details
+  referralType ReferralType // DNA, SLIM, MP, SALUD, DDE, FELCN
+  destination  String // Institution name
+  reason       String         @db.Text // Reason for referral
+  documentUrl  String? // URL to referral document (plantilla)
+  status       ReferralStatus @default(PENDING)
+
+  // SLA tracking
+  sentAt           DateTime  @default(now())
+  acknowledgmentAt DateTime? // When destination acknowledged receipt
+  responseDeadline DateTime? // Expected response time
+  slaViolated      Boolean   @default(false)
+
+  // Automatic alerts (for severe cases)
+  autoAlertSent   Boolean   @default(false) // If automatic alert to DDE/DNA was sent
+  autoAlertSentAt DateTime?
+
+  // Metadata
+  metadata Json? // Additional context
+
+  // Relations
+  createdBy String
+  creator   Profile @relation("ReferralCreator", fields: [createdBy], references: [id])
+
+  counterReferrals CounterReferral[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([caseId])
+  @@index([referralType])
+  @@index([status])
+  @@index([slaViolated])
+  @@index([sentAt])
+}
+
+model CounterReferral {
+  id String @id @default(uuid())
+
+  // References
+  caseId     String
+  case       Case      @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  referralId String?
+  referral   Referral? @relation(fields: [referralId], references: [id], onDelete: SetNull)
+
+  // Counter-referral details
+  origin          String // Institution that sends the counter-referral
+  response        String  @db.Text // Response content
+  recommendations String? @db.Text // Recommendations from institution
+  attachments     Json? // Array of file URLs and metadata
+
+  receivedAt DateTime @default(now())
+
+  // Relations
+  createdBy String
+  creator   Profile @relation("CounterReferralCreator", fields: [createdBy], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([caseId])
+  @@index([referralId])
+  @@index([receivedAt])
+}
+
+model Alert {
+  id String @id @default(uuid())
+
+  // Alert type and rule
+  alertType AlertType // SLA_VIOLATION, REFERRAL_OVERDUE, PROTECTION_MEASURE_OVERDUE, etc.
+  rule      String // The rule that triggered this alert
+  severity  AlertSeverity @default(MEDIUM)
+
+  // Alert details
+  title       String
+  description String      @db.Text
+  status      AlertStatus @default(OPEN)
+
+  // Case reference (optional - some alerts might be system-wide)
+  caseId String?
+  case   Case?   @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  // Assignment
+  assignedTo String? // User ID to handle this alert
+  assignee   Profile? @relation("AlertAssignee", fields: [assignedTo], references: [id], onDelete: SetNull)
+
+  // Escalation
+  escalated   Boolean   @default(false)
+  escalatedAt DateTime?
+  escalatedTo String? // Next level (e.g., DDE)
+
+  // Acknowledgment
+  acknowledgedAt DateTime?
+
+  // Resolution
+  resolvedAt      DateTime?
+  resolutionNotes String?   @db.Text
+
+  // Metadata
+  metadata Json? // Additional context (e.g., SLA deadline, expected time)
+
+  triggeredAt DateTime @default(now())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([alertType])
+  @@index([status])
+  @@index([severity])
+  @@index([caseId])
+  @@index([assignedTo])
+  @@index([escalated])
+  @@index([triggeredAt])
+}
+
+model ProtectionPlan {
+  id String @id @default(uuid())
+
+  // Case reference (one-to-one)
+  caseId String @unique
+  case   Case   @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  // School reference
+  schoolId String
+  school   School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+
+  // Protection measures
+  academicMeasures      Json? // Array of academic adjustments
+  environmentalMeasures Json? // Array of environmental changes
+  psychosocialMeasures  Json? // Array of psychosocial support measures
+
+  // Monitoring
+  monitoringSchedule Json? // Array of control dates and responsible persons
+  status             ProtectionPlanStatus @default(ACTIVE)
+
+  // Effectiveness tracking
+  lastReviewDate     DateTime?
+  nextReviewDate     DateTime?
+  effectivenessNotes String?   @db.Text
+
+  // Relations
+  createdBy String
+  creator   Profile @relation("ProtectionPlanCreator", fields: [createdBy], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([caseId])
+  @@index([schoolId])
+  @@index([status])
+  @@index([nextReviewDate])
+}
+
+model Evidence {
+  id String @id @default(uuid())
+
+  // Case reference
+  caseId String
+  case   Case   @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  // Evidence details
+  evidenceType EvidenceType // DOCUMENT, PHOTO, VIDEO, AUDIO, MEDICAL_REPORT, etc.
+  fileName     String
+  fileUrl      String
+  fileSize     BigInt
+  mimeType     String
+
+  // Chain of custody
+  hash       String // SHA-256 hash for integrity verification
+  uploadedBy String // User ID who uploaded
+  uploadedAt DateTime @default(now())
+  accessLog  Json? // Array of access records {userId, timestamp, action}
+
+  // Metadata
+  description String? @db.Text
+  metadata    Json? // Additional context
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([caseId])
+  @@index([evidenceType])
+  @@index([hash])
+  @@index([uploadedAt])
+}
+
+model AlternateRoleActivation {
+  id String @id @default(uuid())
+
+  // Case reference (one-to-one)
+  caseId String @unique
+  case   Case   @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  // School reference
+  schoolId String
+  school   School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+
+  // Alternate role details
+  alternateUserId String // Psicólogo/CAP who takes over
+  alternateUser   Profile @relation("AlternateRoleUser", fields: [alternateUserId], references: [id])
+
+  reason        String    @db.Text // Why alternate role was activated
+  activatedAt   DateTime  @default(now())
+  deactivatedAt DateTime? // When role was deactivated (case closed or director cleared)
+
+  // DDE notification
+  ddeNotified   Boolean   @default(false)
+  ddeNotifiedAt DateTime?
+
+  // Audit trail
+  auditTrail Json? // Complete log of actions taken under alternate role
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([caseId])
+  @@index([schoolId])
+  @@index([alternateUserId])
+  @@index([activatedAt])
+}
+
+model CaseStatusHistory {
+  id String @id @default(uuid())
+
+  // Case reference
+  caseId String
+  case   Case   @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  // Status change
+  fromStatus CaseStatus?
+  toStatus   CaseStatus
+  changedBy  String // User ID who changed the status
+  reason     String?     @db.Text
+
+  changedAt DateTime @default(now())
+
+  @@index([caseId])
+  @@index([changedAt])
+}
+
+// ============================================
+// ENUMS
+// ============================================
+
+enum Gender {
+  MALE // Masculino
+  FEMALE // Femenino
+  OTHER // Otro
+  PREFER_NOT_TO_SAY // Prefiero no decir
+}
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+  DIRECTOR
+  PROFESOR
+  PSICOLOGO_CAP // Psychologist or CAP member - can act as alternate role
+  DDE_ANALYST // DDE staff - read-only access to aggregated reports
+  DDE_SUPERVISOR // DDE supervisor - can approve deletions and oversee cases
+  DNA_EXTERNAL // DNA staff - read counter-referrals
+  SLIM_EXTERNAL // SLIM staff - read counter-referrals
+  SALUD_EXTERNAL // Health staff - read medical information
+  FELCN_EXTERNAL // FELCN staff - drug-related cases
+  USER
+}
+
+enum SchoolType {
+  PUBLIC
+  PRIVATE
+  SUBSIDIZED
+}
+
+// CLASIFICACIÓN DE VIOLENCIA - Categorías principales
+enum ViolenceCategory {
+  SCHOOL // Violencia en el ámbito escolar
+  INTRAFAMILY // Violencia intrafamiliar
+  TEEN_PREGNANCY // Embarazo adolescente
+}
+
+// Tipos de violencia detallados según clasificación oficial
+enum ViolenceType {
+  // === VIOLENCIA EN EL ÁMBITO ESCOLAR ===
+
+  // -- Interpersonal --
+  PEER_VIOLENCE // Entre pares
+  HIERARCHICAL // Jerárquica
+  DATING_VIOLENCE // En el noviazgo
+  DISCRIMINATION // Discriminación
+
+  // -- Autoinfligida --
+  DRUG_CONSUMPTION // Consumo de drogas
+  CUTTING // Cutting/Autolesiones cortantes
+  SUICIDE // Suicidio/Intento de suicidio
+  SELF_HARM_OTHER // Otras formas de autolesiones
+
+  // -- Digital --
+  CYBERBULLYING // Ciberbullying
+  EXTORTION // Extorsión digital
+  INTIMATE_DATA_SHARING // Difusión de datos íntimos
+  DIGITAL_TRAFFICKING // Trata y tráfico (digital)
+
+  // === VIOLENCIA INTRAFAMILIAR ===
+
+  // -- Violencia por Acción - Física --
+  PHYSICAL // Física
+
+  // -- Violencia por Acción - Psicológica --
+  PSYCHOLOGICAL // Psicológica
+
+  // -- Violencia por Acción - Sexual --
+  RAPE // Violación
+  SEXUAL_ABUSE // Abuso sexual
+  STATUTORY_RAPE // Estupro
+  TRAFFICKING // Trata y tráfico
+
+  // -- Violencia por Acción - Explotación Laboral --
+  LABOR_EXPLOITATION // Explotación laboral
+
+  // -- Violencia por Omisión o Supresión --
+  NEGLECT // Negligencia
+  RESPONSIBILITY_OMISSION // Omisión de responsabilidades
+
+  // === EMBARAZO ADOLESCENTE ===
+  TEEN_PREGNANCY // Embarazo adolescente
+
+  // Legacy types (mantener compatibilidad)
+  VERBAL // Verbal (legacy)
+  SEXUAL // Sexual (legacy - usar tipos específicos)
+  PROPERTY_DAMAGE // Daño a propiedad
+  FAMILY_VIOLENCE // Violencia familiar (legacy)
+  DRUGS // Drogas (legacy - usar DRUG_CONSUMPTION)
+  OTHER // Otro
+}
+
+enum DrugClassification {
+  LICIT // Drogas lícitas (alcohol, tabaco)
+  ILLICIT // Drogas ilícitas (cocaína, marihuana, etc.)
+}
+
+enum DrugType {
+  // Drogas Lícitas
+  TOBACCO // Tabaco
+  ALCOHOL // Alcohol
+
+  // Drogas Ilícitas
+  MARIJUANA // Marihuana
+  COCAINE // Cocaína
+  COCAINE_PASTE // Pasta base (PBC)
+  SYNTHETIC_DRUGS // Drogas sintéticas (éxtasis, LSD, etc.)
+  INHALANTS // Inhalantes (tinner, pegamento)
+  PRESCRIPTION_ABUSE // Abuso de medicamentos con receta
+  OTHER_ILLICIT // Otra droga ilícita
+}
+
+enum DrugsSituation {
+  PRESENCE // Guía 1: Droga encontrada sin propietario (en pupitre, baño, pasillos)
+  POSSESSION_LICIT // Guía 2: Estudiante posee droga lícita (tabaco/alcohol)
+  POSSESSION_ILLICIT // Guía 2: Estudiante posee droga ilícita
+  CONSUMPTION_SIMPLE // Guía 3: Consumo detectado sin intoxicación
+  CONSUMPTION_INTOXICATION // Guía 3: Consumo con signos de intoxicación
+  HELP_REQUEST // Guía 3: Estudiante solicita ayuda por problema de consumo
+  TRAFFICKING_SUSPECTED // Guía 4: Presunción de venta/microtráfico
+}
+
+enum DetectionMethod {
+  VICTIM_REPORT // Relato de la víctima
+  DIRECT_OBSERVATION // Observación directa por docente/personal
+  THIRD_PARTY_REPORT // Relato de terceros (testigos, otros estudiantes, padres)
+}
+
+enum AggressorType {
+  STUDENT // Estudiante
+  TEACHER // Docente
+  DIRECTOR // Director
+  ADMINISTRATIVE_STAFF // Personal administrativo
+  EXTERNAL_PERSON // Persona externa
+  FAMILY_MEMBER // Familiar
+  OTHER // Otro
+}
+
+enum CaseStatus {
+  DRAFT // Borrador - caso guardado pero no enviado oficialmente
+  RECEIVED // Recepción inicial
+  REGISTERED // Registro completo (formulario completado)
+  CLASSIFIED // Clasificado por IA o director
+  RISK_ASSESSED // Valoración de riesgo realizada
+  REFERRED // Derivado a institución externa o CAP
+  PROTECTION_PLAN_ACTIVE // Plan de protección activo
+  FOLLOW_UP // Seguimiento en curso
+  AWAITING_COUNTER_REFERRAL // Esperando contrarreferencia
+  RESOLVED // Resuelto
+  CLOSED // Cerrado
+  ARCHIVED // Archivado
+  DELETED_LOGICAL // Eliminado lógicamente (solo SUPER_ADMIN)
+
+  // Legacy statuses for backwards compatibility
+  OPEN // Abierto (deprecated - use REGISTERED)
+  IN_PROGRESS // En progreso (deprecated - use FOLLOW_UP)
+  UNDER_REVIEW // En revisión (deprecated - use CLASSIFIED)
+}
+
+enum CasePriority {
+  LOW // Baja
+  MEDIUM // Media
+  HIGH // Alta
+  URGENT // Urgente
+}
+
+enum CaseSeverity {
+  LIGHT // Leve
+  MEDIUM // Medio
+  SEVERE // Grave
+}
+
+enum RiskLevel {
+  LOW // Bajo
+  MEDIUM // Medio
+  HIGH // Alto
+  CRITICAL // Crítico
+}
+
+enum LibraryVisibility {
+  PUBLIC // Visible to everyone (requires approval if uploaded by director)
+  PRIVATE // Visible only to school teachers and admins
+}
+
+// ============================================
+// SPRINT 1: New Enums
+// ============================================
+
+enum ReferralType {
+  DNA // Defensoría de la Niñez y Adolescencia
+  SLIM // Servicio Legal Integral Municipal
+  MP // Ministerio Público
+  SALUD // Health services
+  DDE // Dirección Departamental de Educación
+  FELCN // Fuerza Especial de Lucha Contra el Narcotráfico (drugs cases)
+  PROTECTION_SERVICES // Other protection services
+  CAP_INTERNAL // Internal resolution via CAP (Comisión de Convivencia Pacífica)
+}
+
+enum ReferralStatus {
+  PENDING // Pendiente de envío
+  SENT // Enviado
+  ACKNOWLEDGED // Acuse de recibo confirmado
+  IN_PROGRESS // En proceso por la institución
+  RESPONDED // Contrarreferencia recibida
+  CLOSED // Cerrado
+}
+
+enum AlertType {
+  SLA_VIOLATION // SLA was violated (e.g., referral > 24h)
+  REFERRAL_OVERDUE // Referral deadline approaching or passed
+  PROTECTION_MEASURE_OVERDUE // Protection plan measure deadline passed
+  FOLLOW_UP_OVERDUE // Follow-up activity overdue
+  ALTERNATE_ROLE_ACTIVATED // Director is aggressor - alternate role activated
+  COUNTER_REFERRAL_MISSING // Expected counter-referral not received
+  FELCN_NO_SHOW // FELCN did not arrive before end of day (drugs case)
+  SEVERE_CASE_NO_REFERRAL // Severe case without referral after deadline
+  FAMILY_NOT_NOTIFIED_24H // Family not notified within 24h for severe cases
+  FAMILY_NO_ATTENDANCE // Family notified but did not attend
+  FAMILY_AGREEMENT_NOT_SIGNED // Agreement required but not signed
+  SYSTEM // System-level alert
+}
+
+enum AlertSeverity {
+  LOW // Baja
+  MEDIUM // Media
+  HIGH // Alta
+  CRITICAL // Crítica (requires immediate action)
+}
+
+enum AlertStatus {
+  OPEN // Abierta
+  ACKNOWLEDGED // Reconocida por el responsable
+  IN_PROGRESS // En proceso de resolución
+  RESOLVED // Resuelta
+  ESCALATED // Escalada a nivel superior
+  DISMISSED // Descartada (con justificación)
+}
+
+enum ProtectionPlanStatus {
+  DRAFT // Borrador
+  ACTIVE // Activo
+  UNDER_REVIEW // En revisión
+  COMPLETED // Completado exitosamente
+  SUSPENDED // Suspendido temporalmente
+  TERMINATED // Terminado (caso cerrado)
+}
+
+enum EvidenceType {
+  DOCUMENT // General document
+  PHOTO // Photograph
+  VIDEO // Video recording
+  AUDIO // Audio recording
+  MEDICAL_REPORT // Medical or health report
+  WITNESS_STATEMENT // Declaración de testigo
+  SCREEN_CAPTURE // Screenshot (for cyberbullying)
+  POLICE_REPORT // Denuncia policial
+  OTHER // Other type
+}
+
+enum CaseAnnexType {
+  TEXT // Text note or comment
+  FILE // Uploaded file
+}
+
+model CaseAnnex {
+  id     String @id @default(uuid())
+  caseId String
+  case   Case   @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  // Annex details
+  type    CaseAnnexType
+  title   String // Brief title/description of the annex
+  content String?       @db.Text // For TEXT type annexes
+
+  // File details (for FILE type)
+  fileName String?
+  fileUrl  String?
+  fileSize BigInt?
+  mimeType String?
+
+  // Audit trail
+  createdById String
+  createdBy   Profile  @relation("AnnexCreator", fields: [createdById], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([caseId])
+  @@index([createdById])
+  @@index([createdAt])
+}
+
+// ============================================
+// Plan de Convivencia Pacífica y Armónica
+// ============================================
+
+model ConvivenciaPlan {
+  id String @id @default(uuid())
+
+  // School reference
+  schoolId String
+  school   School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+
+  // Plan identification
+  title        String // Título del plan
+  academicYear String // Año académico (ej: "2024")
+  status       ConvivenciaPlanStatus @default(DRAFT)
+
+  // Plan stages (5 stages according to protocol)
+  stage1Completed Boolean @default(false) // Etapa 1: Conformación de la Comisión
+  stage2Completed Boolean @default(false) // Etapa 2: Diagnóstico institucional
+  stage3Completed Boolean @default(false) // Etapa 3: Elaboración del plan
+  stage4Completed Boolean @default(false) // Etapa 4: Implementación y seguimiento
+  stage5Completed Boolean @default(false) // Etapa 5: Evaluación
+
+  // Stage 1: Commission formation (Conformación de la Comisión)
+  commissionMembers Json? // Array of commission members with roles
+
+  // Stage 2: Institutional diagnosis (Diagnóstico institucional)
+  diagnosisCompletedAt DateTime?
+  diagnosisDocument    String? // URL to diagnosis document
+  identifiedProblems   Json? // Array of identified problems
+  strengthsIdentified  Json? // Array of institutional strengths
+
+  // Stage 3: Plan elaboration (Elaboración del plan)
+  planObjectives        Json? // Array of objectives
+  preventiveStrategies  Json? // Array of preventive strategies
+  interventionProtocols Json? // Array of intervention protocols
+  responsiblePersons    Json? // Array of responsible persons per action
+  timeline              Json? // Timeline for implementation
+
+  // Stage 4: Implementation and monitoring (Implementación y seguimiento)
+  implementationStartDate DateTime?
+  monitoringActivities    Json? // Array of monitoring activities
+  progressReports         Json? // Array of progress reports
+
+  // Stage 5: Evaluation (Evaluación)
+  evaluationCompletedAt DateTime?
+  evaluationDocument    String? // URL to evaluation document
+  achievedGoals         Json? // Array of achieved goals
+  lessonsLearned        Json? // Array of lessons learned
+  improvementActions    Json? // Array of actions for improvement
+
+  // Approval and signatures
+  approvedByDirector   Boolean   @default(false)
+  approvalDate         DateTime?
+  approvalSignatureUrl String? // URL to signed document
+
+  // DDE notification
+  submittedToDDE  Boolean   @default(false)
+  submissionDate  DateTime?
+  ddeApprovalDate DateTime?
+  ddeComments     String?   @db.Text
+
+  // Relations
+  createdBy String
+  creator   Profile @relation("ConvivenciaPlanCreator", fields: [createdBy], references: [id])
+
+  activities ConvivenciaActivity[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([schoolId])
+  @@index([status])
+  @@index([academicYear])
+  @@index([createdBy])
+}
+
+model ConvivenciaActivity {
+  id String @id @default(uuid())
+
+  // Plan reference
+  planId String
+  plan   ConvivenciaPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+
+  // Activity details
+  title       String
+  description String                  @db.Text
+  type        ConvivenciaActivityType
+  stage       Int // Which stage (1-5)
+
+  // Scheduling
+  plannedDate   DateTime
+  completedDate DateTime?
+  status        ActivityStatus @default(PENDING)
+
+  // Participants and responsible
+  responsiblePersonId String? // Profile ID
+  participantIds      Json? // Array of participant IDs
+  targetAudience      String? // Estudiantes, Docentes, Padres, etc.
+
+  // Evidence and results
+  attendanceCount Int?
+  evidenceUrls    Json? // Array of evidence file URLs
+  results         String? @db.Text
+  observations    String? @db.Text
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([planId])
+  @@index([status])
+  @@index([plannedDate])
+  @@index([type])
+}
+
+enum ConvivenciaPlanStatus {
+  DRAFT // Borrador
+  IN_PROGRESS // En progreso
+  SUBMITTED_TO_DDE // Enviado a DDE
+  APPROVED // Aprobado
+  ACTIVE // Activo (en implementación)
+  COMPLETED // Completado
+  ARCHIVED // Archivado
+}
+
+enum ConvivenciaActivityType {
+  WORKSHOP // Taller
+  TRAINING // Capacitación
+  AWARENESS_CAMPAIGN // Campaña de sensibilización
+  PREVENTIVE_ACTIVITY // Actividad preventiva
+  MONITORING // Monitoreo
+  EVALUATION // Evaluación
+  PARENT_MEETING // Reunión con padres
+  STUDENT_ASSEMBLY // Asamblea estudiantil
+  OTHER // Otro
+}
+
+enum ActivityStatus {
+  PENDING // Pendiente
+  IN_PROGRESS // En progreso
+  COMPLETED // Completada
+  CANCELLED // Cancelada
+  POSTPONED // Pospuesta
+}

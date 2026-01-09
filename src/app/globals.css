@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import "react-day-picker/dist/style.css";
+
+@layer base {
+  :root {
+    /* Base colors */
+    --background: #ffffff;
+    --foreground: #0a0a0a;
+
+    /* Card colors */
+    --card: #ffffff;
+    --card-foreground: #0a0a0a;
+
+    /* Popover colors */
+    --popover: #ffffff;
+    --popover-foreground: #0a0a0a;
+
+    /* Primary color (#008356 - green) with variations */
+    --primary: #008356;
+    --primary-foreground: #ffffff;
+    --primary-light: #00a06b;
+    --primary-lighter: #33b683;
+    --primary-dark: #006644;
+    --primary-darker: #004d33;
+
+    /* Secondary color (#ffaf3d - orange/gold) with variations */
+    --secondary: #ffaf3d;
+    --secondary-foreground: #0a0a0a;
+    --secondary-light: #ffc264;
+    --secondary-lighter: #ffd48b;
+    --secondary-dark: #e69a2e;
+    --secondary-darker: #cc851f;
+
+    /* Muted colors (using lighter primary) */
+    --muted: #e6f5f0;
+    --muted-foreground: #6b7280;
+
+    /* Accent colors (using secondary tones) */
+    --accent: #fff8e6;
+    --accent-foreground: #0a0a0a;
+
+    /* Destructive colors */
+    --destructive: #ef4444;
+    --destructive-foreground: #ffffff;
+
+    /* Border and input */
+    --border: #e5e7eb;
+    --input: #e5e7eb;
+    --ring: #008356;
+
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    /* Base colors */
+    --background: #0a0a0a;
+    --foreground: #fafafa;
+
+    /* Card colors */
+    --card: #171717;
+    --card-foreground: #fafafa;
+
+    /* Popover colors */
+    --popover: #171717;
+    --popover-foreground: #fafafa;
+
+    /* Primary color - brighter in dark mode */
+    --primary: #00a06b;
+    --primary-foreground: #ffffff;
+    --primary-light: #33b683;
+    --primary-lighter: #66c89b;
+    --primary-dark: #008356;
+    --primary-darker: #006644;
+
+    /* Secondary color - brighter in dark mode */
+    --secondary: #ffc264;
+    --secondary-foreground: #0a0a0a;
+    --secondary-light: #ffd48b;
+    --secondary-lighter: #ffe1b2;
+    --secondary-dark: #ffaf3d;
+    --secondary-darker: #e69a2e;
+
+    /* Muted colors */
+    --muted: #262626;
+    --muted-foreground: #a3a3a3;
+
+    /* Accent colors */
+    --accent: #2d2416;
+    --accent-foreground: #fafafa;
+
+    /* Destructive colors */
+    --destructive: #dc2626;
+    --destructive-foreground: #ffffff;
+
+    /* Border and input */
+    --border: #262626;
+    --input: #262626;
+    --ring: #00a06b;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Keyboard navigation improvements */
+@layer utilities {
+  /* Enhanced focus styles for keyboard navigation */
+  .focus-visible-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+  }
+
+  /* Skip to main content link */
+  .skip-link {
+    @apply absolute left-0 top-0 z-50 -translate-y-full bg-primary px-4 py-2 text-primary-foreground transition-transform focus:translate-y-0 focus:outline-none;
+  }
+}
+
+/* Landing page animations and styles */
+@layer base {
+  body {
+    scroll-behavior: smooth;
+  }
+
+  .hero-pattern {
+    background-color: var(--background);
+    background-image: radial-gradient(var(--primary) 0.5px, transparent 0.5px);
+    background-size: 24px 24px;
+    opacity: 0.3;
+  }
+
+  .fade-in-up {
+    animation: fadeInUp 0.8s ease-out;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* SVG Animation Utilities */
+  .origin-bottom {
+    transform-box: fill-box;
+    transform-origin: bottom;
+  }
+
+  .origin-center {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .origin-top {
+    transform-box: fill-box;
+    transform-origin: top;
+  }
+}

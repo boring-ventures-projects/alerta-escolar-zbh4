@@ -1,0 +1,254 @@
+{
+  "districtToMunicipality": {
+    "AIQUILE": [
+      "AIQUILE",
+      "OMEREQUE"
+    ],
+    "ANZALDO (C. VILLA DE ANZALDO)": [
+      "ANZALDO"
+    ],
+    "ARANI": [
+      "ARANI"
+    ],
+    "ARBIETO": [
+      "ARBIETO"
+    ],
+    "ARQUE (C. VILLA DE ARQUE)": [
+      "ARQUE",
+      "TACOPAYA"
+    ],
+    "AYOPAYA (C. VILLA DE INDEPENDENCIA)": [
+      "INDEPENDENCIA"
+    ],
+    "BOLIVAR": [
+      "BOL�VAR"
+    ],
+    "CAPINOTA/ SICAYA": [
+      "CAPINOTA",
+      "SICAYA",
+      "SANTIVA�EZ"
+    ],
+    "CHIMORE": [
+      "CHIMOR�",
+      "PUERTO VILLARROEL"
+    ],
+    "CLIZA": [
+      "CLIZA"
+    ],
+    "COCHABAMBA 1": [
+      "COCHABAMBA"
+    ],
+    "COCHABAMBA 2": [
+      "COCHABAMBA"
+    ],
+    "COLCAPIRHUA": [
+      "COLCAPIRHUA"
+    ],
+    "COLOMI": [
+      "COLOMI",
+      "VILLA TUNARI"
+    ],
+    "ENTRE RIOS": [
+      "ENTRE RIOS"
+    ],
+    "MIZQUE": [
+      "MIZQUE",
+      "ALALAY"
+    ],
+    "MOROCHATA": [
+      "MOROCHATA"
+    ],
+    "OMEREQUE": [
+      "OMEREQUE"
+    ],
+    "PASORAPA": [
+      "PASORAPA"
+    ],
+    "POCONA": [
+      "POCONA"
+    ],
+    "POJO": [
+      "POJO",
+      "ENTRE RIOS",
+      "OMEREQUE"
+    ],
+    "PUERTO VILLARROEL": [
+      "PUERTO VILLARROEL"
+    ],
+    "PUNATA (C. VILLA PUNATA)": [
+      "PUNATA",
+      "TIRAQUE"
+    ],
+    "QUILLACOLLO": [
+      "QUILLACOLLO",
+      "TIQUIPAYA",
+      "SIPE SIPE",
+      "VINTO"
+    ],
+    "SACABA": [
+      "SACABA",
+      "VILLA TUNARI",
+      "TIQUIPAYA"
+    ],
+    "SACABAMBA": [
+      "SACABAMBA",
+      "ANZALDO"
+    ],
+    "SAN BENITO (C. VILLA JOSE QUINTIN MENDOZA)": [
+      "SAN BENITO"
+    ],
+    "SANTIVA�EZ (C. VILLA SANTIVA�EZ)": [
+      "SANTIVA�EZ"
+    ],
+    "SHINAHOTA": [
+      "TIRAQUE"
+    ],
+    "SIPE SIPE": [
+      "SIPE SIPE",
+      "VINTO"
+    ],
+    "TACOPAYA": [
+      "TACOPAYA",
+      "ARQUE"
+    ],
+    "TAPACARI": [
+      "TAPACAR�"
+    ],
+    "TARATA": [
+      "TARATA",
+      "ARBIETO"
+    ],
+    "TIQUIPAYA": [
+      "TIQUIPAYA",
+      "QUILLACOLLO"
+    ],
+    "TIRAQUE": [
+      "TIRAQUE",
+      "VACAS"
+    ],
+    "TOKO": [
+      "TOKO"
+    ],
+    "TOLATA": [
+      "TOLATA"
+    ],
+    "TOTORA": [
+      "TOTORA",
+      "POJO"
+    ],
+    "VACAS": [
+      "VACAS"
+    ],
+    "VILA VILA/ ALALAY": [
+      "VILA VILA",
+      "ALALAY",
+      "MIZQUE"
+    ],
+    "VILLA RIVERO/ TACACHI/ CUCHUMUELA (VILLA G. V": [
+      "VILLA RIVERO",
+      "CUCHUMUELA",
+      "TACACHI"
+    ],
+    "VILLA TUNARI": [
+      "VILLA TUNARI",
+      "CHIMOR�",
+      "COLOMI",
+      "ENTRE RIOS"
+    ],
+    "VINTO": [
+      "VINTO"
+    ]
+  },
+  "districtToProvince": {
+    "AIQUILE": "Cochabamba",
+    "ANZALDO (C. VILLA DE ANZALDO)": "Cochabamba",
+    "ARANI": "Cochabamba",
+    "ARBIETO": "Cochabamba",
+    "ARQUE (C. VILLA DE ARQUE)": "Cochabamba",
+    "AYOPAYA (C. VILLA DE INDEPENDENCIA)": "Cochabamba",
+    "BOLIVAR": "Cochabamba",
+    "CAPINOTA/ SICAYA": "Cochabamba",
+    "CHIMORE": "Cochabamba",
+    "CLIZA": "Cochabamba",
+    "COCHABAMBA 1": "Cochabamba",
+    "COCHABAMBA 2": "Cochabamba",
+    "COLCAPIRHUA": "Cochabamba",
+    "COLOMI": "Cochabamba",
+    "ENTRE RIOS": "Cochabamba",
+    "MIZQUE": "Cochabamba",
+    "MOROCHATA": "Cochabamba",
+    "OMEREQUE": "Cochabamba",
+    "PASORAPA": "Cochabamba",
+    "POCONA": "Cochabamba",
+    "POJO": "Cochabamba",
+    "PUERTO VILLARROEL": "Cochabamba",
+    "PUNATA (C. VILLA PUNATA)": "Cochabamba",
+    "QUILLACOLLO": "Cochabamba",
+    "SACABA": "Cochabamba",
+    "SACABAMBA": "Cochabamba",
+    "SAN BENITO (C. VILLA JOSE QUINTIN MENDOZA)": "Cochabamba",
+    "SANTIVA�EZ (C. VILLA SANTIVA�EZ)": "Cochabamba",
+    "SHINAHOTA": "Cochabamba",
+    "SIPE SIPE": "Cochabamba",
+    "TACOPAYA": "Cochabamba",
+    "TAPACARI": "Cochabamba",
+    "TARATA": "Cochabamba",
+    "TIQUIPAYA": "Cochabamba",
+    "TIRAQUE": "Cochabamba",
+    "TOKO": "Cochabamba",
+    "TOLATA": "Cochabamba",
+    "TOTORA": "Cochabamba",
+    "VACAS": "Cochabamba",
+    "VILA VILA/ ALALAY": "Cochabamba",
+    "VILLA RIVERO/ TACACHI/ CUCHUMUELA (VILLA G. V": "Cochabamba",
+    "VILLA TUNARI": "Cochabamba",
+    "VINTO": "Cochabamba"
+  },
+  "municipalityToProvince": {
+    "COCHABAMBA": "Cochabamba",
+    "ARBIETO": "Cochabamba",
+    "QUILLACOLLO": "Cochabamba",
+    "SIPE SIPE": "Cochabamba",
+    "SACABA": "Cochabamba",
+    "TIRAQUE": "Cochabamba",
+    "VACAS": "Cochabamba",
+    "CHIMOR�": "Cochabamba",
+    "TOLATA": "Cochabamba",
+    "ARQUE": "Cochabamba",
+    "ANZALDO": "Cochabamba",
+    "MIZQUE": "Cochabamba",
+    "TARATA": "Cochabamba",
+    "COLCAPIRHUA": "Cochabamba",
+    "VILLA RIVERO": "Cochabamba",
+    "ENTRE RIOS": "Cochabamba",
+    "PUNATA": "Cochabamba",
+    "CLIZA": "Cochabamba",
+    "COLOMI": "Cochabamba",
+    "PUERTO VILLARROEL": "Cochabamba",
+    "INDEPENDENCIA": "Cochabamba",
+    "POCONA": "Cochabamba",
+    "TAPACAR�": "Cochabamba",
+    "VILA VILA": "Cochabamba",
+    "VILLA TUNARI": "Cochabamba",
+    "ARANI": "Cochabamba",
+    "AIQUILE": "Cochabamba",
+    "MOROCHATA": "Cochabamba",
+    "OMEREQUE": "Cochabamba",
+    "TOTORA": "Cochabamba",
+    "TIQUIPAYA": "Cochabamba",
+    "CAPINOTA": "Cochabamba",
+    "TACOPAYA": "Cochabamba",
+    "ALALAY": "Cochabamba",
+    "POJO": "Cochabamba",
+    "VINTO": "Cochabamba",
+    "SANTIVA�EZ": "Cochabamba",
+    "PASORAPA": "Cochabamba",
+    "SAN BENITO": "Cochabamba",
+    "SACABAMBA": "Cochabamba",
+    "BOL�VAR": "Cochabamba",
+    "SICAYA": "Cochabamba",
+    "TOKO": "Cochabamba",
+    "CUCHUMUELA": "Cochabamba",
+    "TACACHI": "Cochabamba"
+  }
+}

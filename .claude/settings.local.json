@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc:*)",
+      "Bash(npm run build:*)",
+      "Bash(npx shadcn@latest add:*)",
+      "Bash(pnpm run build:*)",
+      "Bash(timeout 180 npm run build:*)",
+      "Bash(ls:*)",
+      "Bash(find:*)",
+      "Bash(npx prisma migrate dev:*)",
+      "Bash(npm install:*)",
+      "Bash(pnpm add:*)",
+      "Bash(npx prisma format:*)",
+      "Bash(pnpm build:*)",
+      "Bash(npx prisma generate)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

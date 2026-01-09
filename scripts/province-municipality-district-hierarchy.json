@@ -1,0 +1,260 @@
+{
+  "provinces": {
+    "Cochabamba": {
+      "municipalities": {
+        "AIQUILE": {
+          "districts": [
+            "AIQUILE"
+          ]
+        },
+        "ALALAY": {
+          "districts": [
+            "MIZQUE",
+            "VILA VILA/ ALALAY"
+          ]
+        },
+        "ANZALDO": {
+          "districts": [
+            "ANZALDO (C. VILLA DE ANZALDO)",
+            "SACABAMBA"
+          ]
+        },
+        "ARANI": {
+          "districts": [
+            "ARANI"
+          ]
+        },
+        "ARBIETO": {
+          "districts": [
+            "ARBIETO",
+            "TARATA"
+          ]
+        },
+        "ARQUE": {
+          "districts": [
+            "ARQUE (C. VILLA DE ARQUE)",
+            "TACOPAYA"
+          ]
+        },
+        "BOL�VAR": {
+          "districts": [
+            "BOLIVAR"
+          ]
+        },
+        "CAPINOTA": {
+          "districts": [
+            "CAPINOTA/ SICAYA"
+          ]
+        },
+        "CHIMOR�": {
+          "districts": [
+            "CHIMORE",
+            "VILLA TUNARI"
+          ]
+        },
+        "CLIZA": {
+          "districts": [
+            "CLIZA"
+          ]
+        },
+        "COCHABAMBA": {
+          "districts": [
+            "COCHABAMBA 1",
+            "COCHABAMBA 2"
+          ]
+        },
+        "COLCAPIRHUA": {
+          "districts": [
+            "COLCAPIRHUA"
+          ]
+        },
+        "COLOMI": {
+          "districts": [
+            "COLOMI",
+            "VILLA TUNARI"
+          ]
+        },
+        "CUCHUMUELA": {
+          "districts": [
+            "VILLA RIVERO/ TACACHI/ CUCHUMUELA (VILLA G. V"
+          ]
+        },
+        "ENTRE RIOS": {
+          "districts": [
+            "ENTRE RIOS",
+            "POJO",
+            "VILLA TUNARI"
+          ]
+        },
+        "INDEPENDENCIA": {
+          "districts": [
+            "AYOPAYA (C. VILLA DE INDEPENDENCIA)"
+          ]
+        },
+        "MIZQUE": {
+          "districts": [
+            "MIZQUE",
+            "VILA VILA/ ALALAY"
+          ]
+        },
+        "MOROCHATA": {
+          "districts": [
+            "MOROCHATA"
+          ]
+        },
+        "OMEREQUE": {
+          "districts": [
+            "AIQUILE",
+            "OMEREQUE",
+            "POJO"
+          ]
+        },
+        "PASORAPA": {
+          "districts": [
+            "PASORAPA"
+          ]
+        },
+        "POCONA": {
+          "districts": [
+            "POCONA"
+          ]
+        },
+        "POJO": {
+          "districts": [
+            "POJO",
+            "TOTORA"
+          ]
+        },
+        "PUERTO VILLARROEL": {
+          "districts": [
+            "CHIMORE",
+            "PUERTO VILLARROEL"
+          ]
+        },
+        "PUNATA": {
+          "districts": [
+            "PUNATA (C. VILLA PUNATA)"
+          ]
+        },
+        "QUILLACOLLO": {
+          "districts": [
+            "QUILLACOLLO",
+            "TIQUIPAYA"
+          ]
+        },
+        "SACABA": {
+          "districts": [
+            "SACABA"
+          ]
+        },
+        "SACABAMBA": {
+          "districts": [
+            "SACABAMBA"
+          ]
+        },
+        "SAN BENITO": {
+          "districts": [
+            "SAN BENITO (C. VILLA JOSE QUINTIN MENDOZA)"
+          ]
+        },
+        "SANTIVA�EZ": {
+          "districts": [
+            "CAPINOTA/ SICAYA",
+            "SANTIVA�EZ (C. VILLA SANTIVA�EZ)"
+          ]
+        },
+        "SICAYA": {
+          "districts": [
+            "CAPINOTA/ SICAYA"
+          ]
+        },
+        "SIPE SIPE": {
+          "districts": [
+            "QUILLACOLLO",
+            "SIPE SIPE"
+          ]
+        },
+        "TACACHI": {
+          "districts": [
+            "VILLA RIVERO/ TACACHI/ CUCHUMUELA (VILLA G. V"
+          ]
+        },
+        "TACOPAYA": {
+          "districts": [
+            "ARQUE (C. VILLA DE ARQUE)",
+            "TACOPAYA"
+          ]
+        },
+        "TAPACAR�": {
+          "districts": [
+            "TAPACARI"
+          ]
+        },
+        "TARATA": {
+          "districts": [
+            "TARATA"
+          ]
+        },
+        "TIQUIPAYA": {
+          "districts": [
+            "QUILLACOLLO",
+            "SACABA",
+            "TIQUIPAYA"
+          ]
+        },
+        "TIRAQUE": {
+          "districts": [
+            "PUNATA (C. VILLA PUNATA)",
+            "SHINAHOTA",
+            "TIRAQUE"
+          ]
+        },
+        "TOKO": {
+          "districts": [
+            "TOKO"
+          ]
+        },
+        "TOLATA": {
+          "districts": [
+            "TOLATA"
+          ]
+        },
+        "TOTORA": {
+          "districts": [
+            "TOTORA"
+          ]
+        },
+        "VACAS": {
+          "districts": [
+            "TIRAQUE",
+            "VACAS"
+          ]
+        },
+        "VILA VILA": {
+          "districts": [
+            "VILA VILA/ ALALAY"
+          ]
+        },
+        "VILLA RIVERO": {
+          "districts": [
+            "VILLA RIVERO/ TACACHI/ CUCHUMUELA (VILLA G. V"
+          ]
+        },
+        "VILLA TUNARI": {
+          "districts": [
+            "COLOMI",
+            "SACABA",
+            "VILLA TUNARI"
+          ]
+        },
+        "VINTO": {
+          "districts": [
+            "QUILLACOLLO",
+            "SIPE SIPE",
+            "VINTO"
+          ]
+        }
+      }
+    }
+  }
+}

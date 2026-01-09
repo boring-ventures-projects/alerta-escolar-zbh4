@@ -1,0 +1,232 @@
+{
+  "mapping": {
+    "COCHABAMBA": "Cercado",
+    "ARBIETO": "Esteban Arze",
+    "QUILLACOLLO": "Quillacollo",
+    "SIPE SIPE": "Quillacollo",
+    "SACABA": "Chapare",
+    "TIRAQUE": "Tiraque",
+    "VACAS": "Arani",
+    "CHIMOR�": "Carrasco",
+    "TOLATA": "Germán Jordán",
+    "ARQUE": "Arque",
+    "ANZALDO": "Esteban Arze",
+    "MIZQUE": "Mizque",
+    "TARATA": "Esteban Arze",
+    "COLCAPIRHUA": "Quillacollo",
+    "VILLA RIVERO": "Punata",
+    "ENTRE RIOS": "Carrasco",
+    "PUNATA": "Punata",
+    "CLIZA": "Germán Jordán",
+    "COLOMI": "Chapare",
+    "PUERTO VILLARROEL": "Carrasco",
+    "INDEPENDENCIA": "Ayopaya",
+    "POCONA": "Carrasco",
+    "TAPACAR�": "Tapacarí",
+    "VILA VILA": "Mizque",
+    "VILLA TUNARI": "Chapare",
+    "ARANI": "Arani",
+    "AIQUILE": "Campero",
+    "MOROCHATA": "Ayopaya",
+    "OMEREQUE": "Campero",
+    "TOTORA": "Carrasco",
+    "TIQUIPAYA": "Quillacollo",
+    "CAPINOTA": "Capinota",
+    "TACOPAYA": "Arque",
+    "ALALAY": "Mizque",
+    "POJO": "Carrasco",
+    "VINTO": "Quillacollo",
+    "SANTIVA�EZ": "Capinota",
+    "PASORAPA": "Campero",
+    "SAN BENITO": "Punata",
+    "SACABAMBA": "Esteban Arze",
+    "BOL�VAR": "Bolívar",
+    "SICAYA": "Capinota",
+    "TOKO": "Germán Jordán",
+    "CUCHUMUELA": "Punata",
+    "TACACHI": "Punata"
+  },
+  "unmatched": [],
+  "stats": {
+    "COCHABAMBA": {
+      "count": 504,
+      "province": "Cercado"
+    },
+    "ARBIETO": {
+      "count": 24,
+      "province": "Esteban Arze"
+    },
+    "QUILLACOLLO": {
+      "count": 118,
+      "province": "Quillacollo"
+    },
+    "SIPE SIPE": {
+      "count": 56,
+      "province": "Quillacollo"
+    },
+    "SACABA": {
+      "count": 138,
+      "province": "Chapare"
+    },
+    "TIRAQUE": {
+      "count": 89,
+      "province": "Tiraque"
+    },
+    "VACAS": {
+      "count": 29,
+      "province": "Arani"
+    },
+    "CHIMOR�": {
+      "count": 53,
+      "province": "Carrasco"
+    },
+    "TOLATA": {
+      "count": 9,
+      "province": "Germán Jordán"
+    },
+    "ARQUE": {
+      "count": 79,
+      "province": "Arque"
+    },
+    "ANZALDO": {
+      "count": 61,
+      "province": "Esteban Arze"
+    },
+    "MIZQUE": {
+      "count": 86,
+      "province": "Mizque"
+    },
+    "TARATA": {
+      "count": 29,
+      "province": "Esteban Arze"
+    },
+    "COLCAPIRHUA": {
+      "count": 30,
+      "province": "Quillacollo"
+    },
+    "VILLA RIVERO": {
+      "count": 21,
+      "province": "Punata"
+    },
+    "ENTRE RIOS": {
+      "count": 34,
+      "province": "Carrasco"
+    },
+    "PUNATA": {
+      "count": 44,
+      "province": "Punata"
+    },
+    "CLIZA": {
+      "count": 25,
+      "province": "Germán Jordán"
+    },
+    "COLOMI": {
+      "count": 38,
+      "province": "Chapare"
+    },
+    "PUERTO VILLARROEL": {
+      "count": 91,
+      "province": "Carrasco"
+    },
+    "INDEPENDENCIA": {
+      "count": 96,
+      "province": "Ayopaya"
+    },
+    "POCONA": {
+      "count": 43,
+      "province": "Carrasco"
+    },
+    "TAPACAR�": {
+      "count": 79,
+      "province": "Tapacarí"
+    },
+    "VILA VILA": {
+      "count": 20,
+      "province": "Mizque"
+    },
+    "VILLA TUNARI": {
+      "count": 188,
+      "province": "Chapare"
+    },
+    "ARANI": {
+      "count": 28,
+      "province": "Arani"
+    },
+    "AIQUILE": {
+      "count": 76,
+      "province": "Campero"
+    },
+    "MOROCHATA": {
+      "count": 118,
+      "province": "Ayopaya"
+    },
+    "OMEREQUE": {
+      "count": 32,
+      "province": "Campero"
+    },
+    "TOTORA": {
+      "count": 45,
+      "province": "Carrasco"
+    },
+    "TIQUIPAYA": {
+      "count": 65,
+      "province": "Quillacollo"
+    },
+    "CAPINOTA": {
+      "count": 34,
+      "province": "Capinota"
+    },
+    "TACOPAYA": {
+      "count": 41,
+      "province": "Arque"
+    },
+    "ALALAY": {
+      "count": 18,
+      "province": "Mizque"
+    },
+    "POJO": {
+      "count": 36,
+      "province": "Carrasco"
+    },
+    "VINTO": {
+      "count": 57,
+      "province": "Quillacollo"
+    },
+    "SANTIVA�EZ": {
+      "count": 17,
+      "province": "Capinota"
+    },
+    "PASORAPA": {
+      "count": 14,
+      "province": "Campero"
+    },
+    "SAN BENITO": {
+      "count": 27,
+      "province": "Punata"
+    },
+    "SACABAMBA": {
+      "count": 29,
+      "province": "Esteban Arze"
+    },
+    "BOL�VAR": {
+      "count": 29,
+      "province": "Bolívar"
+    },
+    "SICAYA": {
+      "count": 7,
+      "province": "Capinota"
+    },
+    "TOKO": {
+      "count": 12,
+      "province": "Germán Jordán"
+    },
+    "CUCHUMUELA": {
+      "count": 7,
+      "province": "Punata"
+    },
+    "TACACHI": {
+      "count": 2,
+      "province": "Punata"
+    }
+  }
+}
